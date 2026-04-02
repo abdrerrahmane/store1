@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>طلب المنتج</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f6f6f6;
+    margin: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+}
+
+.product {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-images {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.product-images img {
+    width: 30%;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.product-images img.selected {
+    border-color: black;
+}
+
+.details {
+    flex: 1;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.delivery {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.options {
+    margin: 15px 0;
+}
+
+select {
+    width: 48%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: black;
+    color: #fff;
+    padding: 14px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+button:hover {
+    background: #333;
+}
+
+.form {
+    margin-top: 30px;
+    background: #fafafa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.loading {
+    text-align: center;
+    margin-top: 10px;
+    display: none;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="product">
+    <div class="product-images">
+        <img src="1.jpg" class="selected" data-color="أحمر" onclick="selectImage(this)">
+        <img src="2.jpg" data-color="أزرق" onclick="selectImage(this)">
+        <img src="3.jpg" data-color="أسود" onclick="selectImage(this)">
+    </div>
+
+    <div class="details">
+        <h2>🔥 البيجامة الاسطورية</h2>
+        <div class="price" id="basePrice">1990 DA</div>
+        <div class="delivery" id="deliveryPrice">توصيل: 200 DA</div>
+
+        <div class="options">
+            <select id="size" onchange="updatePrice()">
+                <option value="">اختر الحجم</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+            </select>
+
+            <select id="color" onchange="updatePrice()">
+                <option value="">اختر اللون</option>
+                <option value="أحمر">أحمر</option>
+                <option value="أزرق">أزرق</option>
+                <option value="أسود">أسود</option>
+            </select>
+        </div>
+
+        <button onclick="scrollToForm()">اطلب الآن</button>
+    </div>
+</div>
+
+<div class="form" id="orderForm">
+    <h3>📦 اطلب الآن</h3>
+
+    <input type="text" id="name" placeholder="الاسم الكامل">
+    <input type="text" id="phone" placeholder="رقم الهاتف">
+    
+    <select id="wilaya" onchange="updateDelivery()">
+        <option value="">اختر الولاية</option>
+        <option>أدرار</option>
+        <option>الشلف</option>
+        <option>الأغواط</option>
+        <option>أم البواقي</option>
+        <option>باتنة</option>
+        <option>بجاية</option>
+        <option>بسكرة</option>
+        <option>بشار</option>
+        <option>البليدة</option>
+        <option>البويرة</option>
+        <option>تمنراست</option>
+        <option>تبسة</option>
+        <option>تلمسان</option>
+        <option>تيارت</option>
+        <option>تيزي وزو</option>
+        <option>الجزائر</option>
+        <option>الجلفة</option>
+        <option>جيجل</option>
+        <option>سطيف</option>
+        <option>سعيدة</option>
+        <option>سكيكدة</option>
+        <option>سيدي بلعباس</option>
+        <option>عنابة</option>
+        <option>قالمة</option>
+        <option>قسنطينة</option>
+        <option>المدية</option>
+        <option>مستغانم</option>
+        <option>المسيلة</option>
+        <option>معسكر</option>
+        <option>ورقلة</option>
+        <option>وهران</option>
+        <option>البيض</option>
+        <option>إليزي</option>
+        <option>برج بوعريريج</option>
+        <option>بومرداس</option>
+        <option> الطارف</option>
+        <option>تندوف</option>
+        <option>تيسمسيلت</option>
+        <option> الوادي</option>
+        <option>خنشلة</option>
+        <option>سوق أهراس</option>
+        <option>تيبازة</option>
+        <option>ميلة</option>
+        <option>عين الدفلة</option>
+        <option>النعامة</option>
+        <option>عين تموشنت</option>
+        <option>غرداية</option>
+        <option>غليزان</option>
+        <option>القصيم الجديد</option>
+    </select>
+
+    <button onclick="sendOrder()">تأكيد الطلب</button>
+
+    <div class="loading" id="loading">⏳ جاري الإرسال...</div>
+    <div class="success" id="success"></div>
+</div>
+
+</div>
+
+<script>
+let deliveryPrices = {
+    "الجزائر": 200, "وهران": 250, "سطيف": 220, "أدرار": 300, "الشلف": 200,
+    "الأغواط": 250, "أم البواقي": 230, "باتنة": 220, "بجاية": 240, "بسكرة": 250,
+    "بشار": 280, "البليدة": 200, "البويرة": 220, "تمنراست": 350, "تبسة": 230,
+    "تلمسان": 250, "تيارت": 220, "تيزي وزو": 240, "الجلفة": 230, "جيجل": 240,
+    "سعيدة": 220, "سكيكدة": 230, "سيدي بلعباس": 250, "عنابة": 220, "قالمة": 230,
+    "قسنطينة": 220, "المدية": 220, "مستغانم": 240, "المسيلة": 220, "معسكر": 250,
+    "ورقلة": 280, "البيض": 260, "إليزي": 300, "برج بوعريريج": 230, "بومرداس": 210,
+    "الطارف": 250, "تندوف": 320, "تيسمسيلت": 220, "الوادي": 280, "خنشلة": 230,
+    "سوق أهراس": 250, "تيبازة": 210, "ميلة": 230, "عين الدفلة": 220, "النعامة": 300,
+    "عين تموشنت": 250, "غرداية": 280, "غليزان": 240, "القصيم الجديد": 250
+};
+
+let basePrice = 1990;
+
+function selectImage(img) {
+    document.querySelectorAll(".product-images img").forEach(i => i.classList.remove("selected"));
+    img.classList.add("selected");
+    document.getElementById("color").value = img.dataset.color;
+    updatePrice();
+}
+
+function scrollToForm() {
+    document.getElementById("orderForm").scrollIntoView({behavior: "smooth"});
+}
+
+function updateDelivery() {
+    let wilaya = document.getElementById("wilaya").value;
+    let price = deliveryPrices[wilaya] || 200;
+    document.getElementById("deliveryPrice").innerText = `توصيل: ${price} DA`;
+}
+
+function updatePrice() {
+    let wilaya = document.getElementById("wilaya").value;
+    let deliveryPrice = deliveryPrices[wilaya] || 200;
+    document.getElementById("deliveryPrice").innerText = `توصيل: ${deliveryPrice} DA`;
+    let totalPrice = basePrice + deliveryPrice;
+    document.getElementById("basePrice").innerText = `${totalPrice} DA`;
+}
+
+function sendOrder() {
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let wilaya = document.getElementById("wilaya").value;
+    let size = document.getElementById("size").value;
+    let color = document.getElementById("color").value;
+
+    if(!name || !phone || !wilaya || !size || !color) {
+        alert("عمر جميع المعلومات");
+        return;
+    }
+
+    if(phone.length < 9) {
+        alert("رقم الهاتف غير صحيح");
+        return;
+    }
+
+    let deliveryPrice = deliveryPrices[wilaya] || 200;
+    let totalPrice = basePrice + deliveryPrice;
+
+    document.getElementById("loading").style.display = "block";
+
+    let message = `طلب جديد:%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالولاية: ${wilaya}%0Aاللون: ${color}%0Aالحجم: ${size}%0Aالسعر الإجمالي: ${totalPrice} DA`;
+    window.open(`https://wa.me/213774111431?text=${message}`);
+
+    fetch("https://script.google.com/macros/s/AKfycbxn_JP8PjySwrrnH4QZp93_Dln-QnyzSlg9OhOrHuowhvRo7iMl7WgbWv49X6IgMlK2jQ/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, wilaya, color, size, totalPrice })
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("success").innerHTML = "✅ تم إرسال الطلب بنجاح";
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("wilaya").value = "";
+        document.getElementById("size").value = "";
+        document.getElementById("color").value = "";
+        updatePrice();
+    })
+    .catch(err => {
+        document.getElementById("loading").style.display = "none";
+        alert("❌ صار خطأ");
+    });
+}
+</script>
+
+</body>
+</html>
